@@ -1,5 +1,11 @@
 # Repository Guidelines
 
+## Documentation
+
+- Keep `README.md` short. Use it for the project overview, quick-start essentials and links to detailed guides in `docs/`. Keep its inline Compose example synchronized with `docker-compose.minimal.yml`.
+- Keep detailed documentation in focused Markdown pages under `docs/`, linked from the README.
+- Keep documentation current. Whenever a change affects behavior, APIs, configuration, commands or operator workflows, check the relevant guides against the actual code and update them in the same pull request. Verify examples and links when moving or editing documentation.
+
 ## Project Overview
 
 `github.com/elleqt/llm-proxy-backend` is a self-hosted LLM gateway that lets a team share Claude/ChatGPT subscriptions through personal API keys. It embeds CLIProxyAPI (`github.com/router-for-me/CLIProxyAPI/v8`; the version in `go.mod` is authoritative) as a library and adds:
