@@ -1,6 +1,25 @@
 # llm-proxy
 
-Self-hosted gateway for sharing Claude and ChatGPT subscriptions and OpenAI-compatible APIs through personal API keys, with per-user model access and spend limits.
+llm-proxy is a self-hosted gateway for teams that share Claude and ChatGPT subscriptions or OpenAI-compatible APIs. Each user issues and revokes their own API keys and can see their usage. Administrators manage provider accounts, model access and spending from the [web interface](https://github.com/elleqt/llm-proxy-frontend). The gateway also exposes Prometheus metrics.
+
+### Per-user spend limits
+
+Administrators can set default limits for everyone and override or disable them for individual users. Several windows can apply at once, for example $10 per 2 hours and $30 per 24 hours. Limits use estimated request cost. Once any window is exhausted, new requests are blocked until it resets. Users can see how much of each limit they have used and when it resets.
+
+### Sign-in with an identity provider (OIDC)
+
+Users can sign in with a local password or an OpenID Connect provider such as Keycloak or Entra ID. To enable OIDC, register a confidential client with the authorization code flow and set its redirect URI to `https://<web-host>/api/auth/oidc/callback`. In the backend environment, set the issuer, client ID, client secret, redirect URL and session key using the variables below.
+
+You can require a group, allow account creation on first sign-in and map identity-provider groups to model access rules. The backend reads groups from the ID token and reapplies group policies at each sign-in. Set `LLMPROXY_LOCAL_LOGIN=false` for OIDC-only sign-in.
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Sign-in page](https://raw.githubusercontent.com/elleqt/llm-proxy-frontend/main/docs/screenshots/login.png)<br>Sign-in: local password and/or identity provider | ![Cabinet](https://raw.githubusercontent.com/elleqt/llm-proxy-frontend/main/docs/screenshots/cabinet.png)<br>Cabinet: your keys, usage and spend limits |
+| ![Connect page](https://raw.githubusercontent.com/elleqt/llm-proxy-frontend/main/docs/screenshots/connect.png)<br>Connect: client setup with your key filled in | ![Admin: users](https://raw.githubusercontent.com/elleqt/llm-proxy-frontend/main/docs/screenshots/admin-users.png)<br>Admin: users and service accounts |
+| ![Admin: one user](https://raw.githubusercontent.com/elleqt/llm-proxy-frontend/main/docs/screenshots/admin-user.png)<br>Admin: one user's access rules, spend limits, keys and activity | ![Admin: providers](https://raw.githubusercontent.com/elleqt/llm-proxy-frontend/main/docs/screenshots/admin-providers.png)<br>Admin: vendor accounts and quota |
+| ![Admin: settings](https://raw.githubusercontent.com/elleqt/llm-proxy-frontend/main/docs/screenshots/admin-settings.png)<br>Admin: gateway settings, default spend limits, what users see, prices | ![Cabinet, dark theme, Russian](https://raw.githubusercontent.com/elleqt/llm-proxy-frontend/main/docs/screenshots/cabinet-dark-ru.png)<br>Cabinet in the dark theme, Russian UI |
 
 ## Docker Compose
 
