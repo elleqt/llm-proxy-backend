@@ -14,7 +14,7 @@ curl https://llm-api.example.com/v1/models \
   -H "Authorization: Bearer ${LLMPROXY_API_KEY}"
 ```
 
-Use a model ID from that response when calling `/v1/chat/completions`, `/v1/responses`, or the route your client expects. The [route table](../internal/infra/gateway/routes.go) lists additional supported model routes. Upstream capabilities still depend on the serving provider, model and protocol. WebSocket relays, realtime sessions and the upstream management API are refused by the gateway.
+Use a model ID from that response when calling `/v1/chat/completions`, `/v1/responses`, or the route your client expects. The [route table](../internal/infra/gateway/routes.go) lists additional supported model routes. Upstream capabilities still depend on the serving provider, model and protocol. The gateway refuses WebSocket relays, realtime sessions, `/v1/decisions` and the upstream management API.
 
 | Symptom | Check |
 | --- | --- |

@@ -155,6 +155,10 @@ var routes = map[string]route{
 	"POST /v1/alpha/search":                {kind: routeDenied},
 	"POST /backend-api/codex/alpha/search": {kind: routeDenied},
 
+	// Denied: Decisions uses a separate upstream capability selector. Keep it
+	// out of the gateway API until that routing and usage path is supported here.
+	"POST /v1/decisions": {kind: routeDenied},
+
 	// Denied: video generation. Retrieving a result names no model, so half
 	// of each workflow could not be decided on.
 	"POST /v1/videos":                         {kind: routeDenied},
