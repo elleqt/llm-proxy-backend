@@ -51,4 +51,6 @@ Set these on the backend process or in the backend service's `environment` in Co
 | `LLMPROXY_PRICES_CATALOG_URL` | oh-my-pi model catalogue | Use an HTTP(S) catalogue URL or `off` for manual prices only. |
 | `LLMPROXY_PRICES_CATALOG_INTERVAL` | `6h` | Price refresh interval, at least `5m` when enabled. |
 
+CLIProxyAPI checks the Grok CLI version at npm and the Antigravity Hub release manifest at startup and periodically, including when model catalogue updates are off. These version checks use the configured outbound proxy when present and fall back to built-in or cached versions when a fetch fails. See [gateway settings](gateway-settings.md).
+
 The [configuration loader](../internal/config/config.go) defines defaults and validation. The [full Compose file](../docker-compose.yml) shows settings for its networks and containers. Set `POSTGRES_USER`, `POSTGRES_DB` and `POSTGRES_PASSWORD` on PostgreSQL, and `BACKEND_ORIGIN` and `REAL_IP_FROM` on the frontend where appropriate.

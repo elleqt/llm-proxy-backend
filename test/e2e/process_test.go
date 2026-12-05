@@ -243,6 +243,10 @@ const catalogueHost = "raw.githubusercontent.com:443"
 // SDK switch turns it off; the xAI executor needs the version it finds.
 const grokVersionHost = "registry.npmjs.org:443"
 
+// antigravityVersionHost serves the Antigravity Hub release manifest. Like
+// the Grok lookup, this version check runs independently of model catalogues.
+const antigravityVersionHost = "antigravity-hub-auto-updater-974169037036.us-central1.run.app:443"
+
 // refusingProxy is an HTTP(S) proxy that refuses every request with 502 and
 // records the hosts asked for, so nothing the process sends through it reaches
 // the internet.
@@ -302,9 +306,8 @@ func TestModelCatalogUpdatersStartWhenOn(t *testing.T) {
 }
 
 // TestModelCatalogUpdatersStayOffWhenOff: with LLMPROXY_MODEL_CATALOG_UPDATES
-// off, no catalogue is fetched, and the only host asked for at all is upstream's
-// Grok CLI version lookup. On, the fetches follow the start within
-// milliseconds, each refused at once.
+// off, no catalogue is fetched. Upstream's Grok CLI and Antigravity Hub version
+// lookups still run. With updates on, catalogue fetches start immediately.
 func TestModelCatalogUpdatersStayOffWhenOff(t *testing.T) {
 	if !inFreshProcess(t) {
 		return
@@ -316,7 +319,8 @@ func TestModelCatalogUpdatersStayOffWhenOff(t *testing.T) {
 
 	asked := proxy.asked()
 	require.Zero(t, countOf(asked, catalogueHost), "a catalogue was fetched with the updates off")
-	require.Len(t, asked, countOf(asked, grokVersionHost), "the process fetched more than the Grok CLI version with the updates off: %v", asked)
+	versionLookups := countOf(asked, grokVersionHost) + countOf(asked, antigravityVersionHost)
+	require.Len(t, asked, versionLookups, "unexpected outbound requests with model catalogue updates off: %v", asked)
 }
 
 // countOf is how many of hosts are host.
