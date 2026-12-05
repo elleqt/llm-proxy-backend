@@ -23,12 +23,17 @@ You can require a group, allow account creation on first sign-in and map identit
 
 ## Docker Compose
 
+<!-- readme-sync: docker-compose.minimal.yml -->
 ```yaml
+# llm-proxy, minimal version: only what the stack needs to start and to sign in
+# over plain http. docker-compose.yml has every setting, with comments.
 services:
   postgres:
     image: postgres:17-alpine
     environment:
       POSTGRES_USER: llmproxy
+      # CHANGE ME: the same value as PGPASSWORD below. Postgres takes it only on its
+      # first start, with an empty volume.
       POSTGRES_PASSWORD: change-me-db-password
     volumes:
       - pgdata:/var/lib/postgresql/data
@@ -37,11 +42,18 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+
   backend:
+    # Keep one version for both images.
     image: yoonaowo/llm-proxy-backend:0.8.11
     environment:
       LLMPROXY_DATABASE_URL: postgres://llmproxy@postgres:5432/llmproxy?sslmode=disable
+      # CHANGE ME: the same value as POSTGRES_PASSWORD above.
       PGPASSWORD: change-me-db-password
+      # CHANGE ME (openssl rand -hex 32), best before adding vendor accounts: the
+      # placeholder works but is public, and the backend warns while it is set. The key
+      # encrypts the vendor accounts in the database; changing or losing it means
+      # signing them in again.
       LLMPROXY_CREDENTIALS_KEY: change-me-credentials-key-at-least-32-bytes
       LLMPROXY_WEB_ADDR: ":8081"
       LLMPROXY_PUBLIC_API_URL: http://localhost:8080
@@ -52,10 +64,12 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+
   frontend:
     image: yoonaowo/llm-proxy-frontend:0.8.11
     ports:
       - "8081:8080"
+
 volumes:
   pgdata:
 ```
