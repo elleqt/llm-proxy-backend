@@ -19,7 +19,15 @@ You can require a group, allow account creation on first sign-in and map identit
 | ![Sign-in page](https://raw.githubusercontent.com/elleqt/llm-proxy-frontend/main/docs/screenshots/login.png)<br>Sign-in: local password and/or identity provider | ![Cabinet](https://raw.githubusercontent.com/elleqt/llm-proxy-frontend/main/docs/screenshots/cabinet.png)<br>Cabinet: your keys, usage and spend limits |
 | ![Connect page](https://raw.githubusercontent.com/elleqt/llm-proxy-frontend/main/docs/screenshots/connect.png)<br>Connect: client setup with your key filled in | ![Admin: users](https://raw.githubusercontent.com/elleqt/llm-proxy-frontend/main/docs/screenshots/admin-users.png)<br>Admin: users and service accounts |
 | ![Admin: one user](https://raw.githubusercontent.com/elleqt/llm-proxy-frontend/main/docs/screenshots/admin-user.png)<br>Admin: one user's access rules, spend limits, keys and activity | ![Admin: providers](https://raw.githubusercontent.com/elleqt/llm-proxy-frontend/main/docs/screenshots/admin-providers.png)<br>Admin: vendor accounts and quota |
-| ![Admin: settings](https://raw.githubusercontent.com/elleqt/llm-proxy-frontend/main/docs/screenshots/admin-settings.png)<br>Admin: gateway settings, default spend limits, what users see, prices | ![Cabinet, dark theme, Russian](https://raw.githubusercontent.com/elleqt/llm-proxy-frontend/main/docs/screenshots/cabinet-dark-ru.png)<br>Cabinet in the dark theme, Russian UI |
+| ![Admin: settings](https://raw.githubusercontent.com/elleqt/llm-proxy-frontend/main/docs/screenshots/admin-settings.png)<br>Admin: gateway settings, default spend limits, what users see, prices | ![Cabinet, light theme](https://raw.githubusercontent.com/elleqt/llm-proxy-frontend/main/docs/screenshots/cabinet-light.png)<br>Cabinet in the light theme |
+
+## Documentation
+
+- [Getting started](docs/getting-started.md) · [Client setup](docs/clients.md) · [Architecture](docs/architecture.md)
+- [Accounts and keys](docs/accounts.md) · [OIDC](docs/oidc.md) · [Spend limits](docs/spend-limits.md)
+- [Providers](docs/providers.md) · [Routing](docs/routing.md) · [Gateway settings](docs/gateway-settings.md)
+- [Usage and pricing](docs/usage-and-pricing.md) · [Metrics](docs/metrics.md)
+- [Deployment](docs/deployment.md) · [Configuration](docs/configuration.md) · [Security](docs/security.md) · [Upgrades](docs/upgrades.md) · [Development](docs/development.md)
 
 ## Docker Compose
 
