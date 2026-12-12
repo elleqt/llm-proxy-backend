@@ -97,6 +97,7 @@ func TestSettingsRefusesGatewayOwnedFields(t *testing.T) {
 		"kv-store":               "kv-store:\n  disabled: false",
 		"claude-api-key":         "claude-api-key:\n  - api-key: sk-test",
 		"openai-compatibility":   "openai-compatibility:\n  - name: extra\n    base-url: http://x.test",
+		"google-ultra":           "google-ultra:\n  client-secret: example",
 		"future-api-key":         "future-api-key: []",
 		"save-cooldown-status":   "save-cooldown-status: false",
 		"request-log":            "request-log: false",

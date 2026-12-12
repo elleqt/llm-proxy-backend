@@ -424,7 +424,7 @@ func TestCompatProviderNames(t *testing.T) {
 	srv := startCompat(t, pgtest.NewTestPool(t))
 	models := []app.CompatModel{{Name: compatModel(t, "m")}}
 
-	for _, reserved := range []string{"claude", "chatgpt", "codex", "gemini"} {
+	for _, reserved := range []string{"claude", "chatgpt", "codex", "gemini", "google-ultra"} {
 		_, err := srv.gateway.AddCompatProvider(t.Context(), app.CompatProvider{Name: reserved, BaseURL: "http://example.com", Models: models})
 
 		var invalid *app.InvalidInputError
