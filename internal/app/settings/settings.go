@@ -55,6 +55,8 @@ import (
 //     credentials PushConfig cannot add, so they are boot-only. The gateway
 //     builds the openai-compatibility list itself, from the boot entries and
 //     the OpenAI-compatible providers added as accounts (gateway.withCompat).
+//   - google-ultra: contains OAuth client credentials, which must not appear
+//     in the editable settings document.
 //   - save-cooldown-status, request-log, error-logs-max-files: no effect in the
 //     gateway. gateway.admit forces save-cooldown-status and request-log off
 //     (cooldown state stays in memory, and no request logger is installed), and
@@ -72,7 +74,7 @@ import (
 var ownedKeys = []string{
 	"host", "port", "tls", "trusted-proxies", "pprof", "discovery", "debug", "auth-dir",
 	"logging-to-file", "logs-max-total-size-mb",
-	"remote-management", "api-keys", "plugins", "ws-auth", "openai-compatibility",
+	"remote-management", "api-keys", "plugins", "ws-auth", "openai-compatibility", "google-ultra",
 	"save-cooldown-status", "request-log", "error-logs-max-files", "kv-store", "models",
 }
 

@@ -195,7 +195,7 @@ func compatNameRefused(name string) bool {
 // itself, is reserved: an openai-compatibility entry going by it would share
 // every grant written for the built-in provider.
 var builtinProviders = []string{
-	CodexProviderKey, "claude", "gemini", "gemini-interactions", "vertex", "aistudio",
+	CodexProviderKey, "claude", "gemini", "gemini-interactions", "google-ultra", "vertex", "aistudio",
 	"antigravity", "kimi", "kimi-ai", "kimi.ai", "kimi.com", XAIProviderKey, "devin",
 	"meta", "home", OpenAICompatibilityKey,
 }

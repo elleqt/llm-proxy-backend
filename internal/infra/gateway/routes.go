@@ -179,13 +179,14 @@ var routes = map[string]route{
 	// Denied: upstream's banner, its management panel, and the OAuth
 	// callbacks of logins its management API starts, which write into the
 	// auth directory.
-	"GET /":                     {kind: routeDenied},
-	"GET /management.html":      {kind: routeDenied},
-	"GET /anthropic/callback":   {kind: routeDenied},
-	"GET /codex/callback":       {kind: routeDenied},
-	"GET /antigravity/callback": {kind: routeDenied},
-	"GET /callback":             {kind: routeDenied},
-	"GET /devin/callback":       {kind: routeDenied},
+	"GET /":                      {kind: routeDenied},
+	"GET /management.html":       {kind: routeDenied},
+	"GET /anthropic/callback":    {kind: routeDenied},
+	"GET /codex/callback":        {kind: routeDenied},
+	"GET /antigravity/callback":  {kind: routeDenied},
+	"GET /google-ultra/callback": {kind: routeDenied},
+	"GET /callback":              {kind: routeDenied},
+	"GET /devin/callback":        {kind: routeDenied},
 }
 
 // classify returns the route registered for method and gin route pattern. The
